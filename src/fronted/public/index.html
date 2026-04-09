@@ -7,218 +7,10 @@
         
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css">
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/theme/dracula.min.css">
-
-        <style>
-            :root {
-                --bg-main: #121212;
-                --bg-panel: #1e1e1e;
-                --text-main: #e0e0e0;
-                --text-muted: #a0a0a0;
-                --accent: #3b82f6;
-                --accent-hover: #2563eb;
-                --border-color: #333333;
-                --disabled-bg: #2a2a2a;
-            }
-
-            * {
-                box-sizing: border-box;
-                margin: 0;
-                padding: 0;
-                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            }
-
-            body {
-                background-color: var(--bg-main);
-                color: var(--text-main);
-                height: 100vh;
-                display: flex;
-                padding: 20px;
-                gap: 20px;
-            }
-
-            /* Layout Principal */
-            .left-col {
-                flex: 3;
-                display: flex;
-                flex-direction: column;
-                gap: 20px;
-            }
-
-            .right-col {
-                flex: 1;
-                background-color: var(--bg-panel);
-                border: 1px solid var(--border-color);
-                border-radius: 8px;
-                padding: 20px;
-                display: flex;
-                flex-direction: column;
-            }
-
-            .editor-section {
-                background-color: var(--bg-panel);
-                border: 1px solid var(--border-color);
-                border-radius: 8px;
-                padding: 15px;
-                display: flex;
-                flex-direction: column;
-                gap: 15px;
-                flex: 1;
-            }
-
-            .editor-header {
-                font-size: 14px;
-                color: var(--text-muted);
-            }
-
-            .editor-container {
-                flex-grow: 1;
-                border: 1px solid var(--border-color);
-                border-radius: 4px;
-                overflow: hidden;
-            }
-
-            .CodeMirror {
-                height: 100%;
-                font-family: 'Courier New', Courier, monospace;
-                font-size: 14px;
-            }
-
-            .button-group {
-                display: flex;
-                justify-content: space-between;
-                gap: 10px;
-            }
-
-            .button-group .right-buttons {
-                display: flex;
-                gap: 10px;
-            }
-
-            button {
-                background-color: transparent;
-                color: var(--text-main);
-                border: 1px solid var(--border-color);
-                padding: 8px 16px;
-                border-radius: 4px;
-                cursor: pointer;
-                transition: all 0.2s ease;
-                font-weight: 600;
-                font-size: 12px;
-                text-transform: uppercase;
-            }
-
-            button:hover:not(:disabled) {
-                background-color: var(--border-color);
-            }
-
-            button.primary {
-                background-color: var(--accent);
-                border-color: var(--accent);
-                color: white;
-            }
-
-            button.primary:hover:not(:disabled) {
-                background-color: var(--accent-hover);
-            }
-
-            button:disabled {
-                opacity: 0.5;
-                cursor: not-allowed;
-            }
-
-            .history-title {
-                font-size: 14px;
-                font-weight: bold;
-                margin-bottom: 15px;
-                text-transform: uppercase;
-                color: var(--text-muted);
-                letter-spacing: 1px;
-            }
-
-            .history-list {
-                list-style: none;
-                overflow-y: auto;
-                flex-grow: 1;
-            }
-
-            .history-item {
-                padding: 10px;
-                border-bottom: 1px solid var(--border-color);
-                font-size: 13px;
-                cursor: pointer;
-            }
-
-            .history-item:hover {
-                background-color: var(--border-color);
-            }
-
-            /* Opacidad para el editor deshabilitado */
-            .editor-disabled .CodeMirror {
-                background-color: var(--disabled-bg);
-                opacity: 0.7;
-            }
-
-            /* Estilos para el Modal de Errores */
-            .modal {
-                display: none; /* Oculto por defecto */
-                position: fixed;
-                z-index: 1000;
-                left: 0;
-                top: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.7);
-            }
-
-            .modal-content {
-                background-color: var(--bg-panel);
-                margin: 5% auto;
-                padding: 20px;
-                border: 1px solid #ff5555;
-                width: 80%;
-                max-width: 900px;
-                border-radius: 8px;
-                color: var(--text-main);
-            }
-
-            .close-btn {
-                color: var(--text-muted);
-                float: right;
-                font-size: 28px;
-                font-weight: bold;
-                cursor: pointer;
-            }
-
-            .close-btn:hover { color: white; }
-
-            /* Estilos para la Tabla de Errores */
-            .table-container {
-                max-height: 400px;
-                overflow-y: auto;
-            }
-
-            table {
-                width: 100%;
-                border-collapse: collapse;
-            }
-
-            th, td {
-                text-align: left;
-                padding: 12px;
-                border-bottom: 1px solid var(--border-color);
-            }
-
-            th {
-                background-color: #2a2a2a;
-                color: #ff5555;
-                position: sticky;
-                top: 0;
-            }
-
-            .error-lexico { color: #ffb86c; } /* Naranja para Léxico */
-            .error-sintactico { color: #ff5555; } /* Rojo para Sintáctico */
-
-        </style>
+        
+        <script src="https://d3js.org/d3.v7.min.js"></script>
+    
+        <link rel="stylesheet" href="style.css">
     </head>
     <body>
 
@@ -230,10 +22,8 @@
                     <textarea id="editorWison"></textarea>
                 </div>
                 <div class="button-group">
-                    <button>Cargar Archivo</button>
                     <div class="right-buttons">
                         <button id="btnVerErroresWison">Ver Errores</button>
-                        <button>Guardar archivo</button>
                         <button class="primary" id="btnAnalizarWison">Analizar Wison</button>
                     </div>
                 </div>
@@ -260,8 +50,8 @@
             <ul class="history-list" id="historyList">
                 </ul>
         </div>
-
-    </div> <div id="modalErrores" class="modal">
+        
+    <div id="modalErrores" class="modal">
         <div class="modal-content">
             <span class="close-btn" id="closeModal">&times;</span>
             <h2 style="margin-bottom: 15px; color: #ff5555;">Reporte de Errores Wison</h2>
@@ -282,151 +72,14 @@
         </div>
     </div>
 
+    <div id="modalArbol" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="closeModalArbol">&times;</span>
+            <h2 style="margin-bottom: 15px; color: var(--accent);">Árbol de Derivación LL(1)</h2>
+            <div id="svgContainer"></div> </div>
+    </div>
+
     <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
-        <script>
-            const editorWison = CodeMirror.fromTextArea(document.getElementById("editorWison"), {
-                lineNumbers: true, theme: "dracula"
-            });
-            editorWison.setSize("100%", "100%");
-
-            const editorCadena = CodeMirror.fromTextArea(document.getElementById("editorCadena"), {
-                lineNumbers: true, theme: "dracula", readOnly: "nocursor"
-            });
-            editorCadena.setSize("100%", "100%");
-            document.getElementById("containerCadena").classList.add("editor-disabled");
-
-            let listaDeErroresActual = [];
-
-            document.getElementById('btnAnalizarWison').addEventListener('click', async () => {
-                const contenido = editorWison.getValue();
-                listaDeErroresActual = []; 
-                
-                if(contenido.trim() === "") {
-                    alert("El editor de Wison está vacío.");
-                    return;
-                }
-
-                try {
-                    const respuesta = await fetch('/api/analizar-wison', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ codigo_wison: contenido })
-                    });
-
-                    const data = await respuesta.json();
-
-                    if (respuesta.ok && data.exito) {
-                        alert("✅ Análisis Wison Correcto. Se habilitará el editor de cadenas.");
-                        
-                        editorCadena.setOption("readOnly", false);
-                        document.getElementById("containerCadena").classList.remove("editor-disabled");
-                        
-                        document.getElementById('btnArbol').disabled = false;
-                        document.getElementById('btnErroresCadena').disabled = false;
-                        document.getElementById('btnAnalizarCadena').disabled = false;
-
-                        const historyList = document.getElementById('historyList');
-                        const newItem = document.createElement('li');
-                        newItem.className = 'history-item';
-                        newItem.textContent = `Wison Analizado - ${new Date().toLocaleTimeString()}`;
-                        historyList.appendChild(newItem);
-
-                    } else {
-                        alert("❌ Se encontraron errores en el código Wison. Revisa el reporte de errores.");
-                        listaDeErroresActual = data.errores;
-                    }
-
-                } catch (error) {
-                    console.error("Error en la conexión con el servidor:", error);
-                    alert("Error al conectar con el servidor backend.");
-                }
-            });
-
-            const btnVerErroresWison = document.getElementById('btnVerErroresWison');
-            const modal = document.getElementById('modalErrores');
-            const spanClose = document.getElementById('closeModal');
-            const tbodyErrores = document.querySelector('#tablaErrores tbody');
-
-            btnVerErroresWison.addEventListener('click', () => {
-                console.log("Botón presionado. Lista de errores actual:", listaDeErroresActual);
-
-                if (!listaDeErroresActual || listaDeErroresActual.length === 0) {
-                    alert("No hay errores recientes para mostrar. Realiza un análisis primero.");
-                    return;
-                }
-
-                tbodyErrores.innerHTML = "";
-
-                listaDeErroresActual.forEach(err => {
-                    const fila = document.createElement('tr');
-                    const claseColor = err.tipo === "Léxico" ? "error-lexico" : "error-sintactico";
-                    
-                    const mensajeSeguro = err.mensaje || "Error no especificado";
-                    const lineaSegura = err.linea || "?";
-                    const columnaSegura = err.columna || "?";
-                    
-                    fila.innerHTML = `
-                        <td class="${claseColor}"><strong>${err.tipo}</strong></td>
-                        <td>${lineaSegura}</td>
-                        <td>${columnaSegura}</td>
-                        <td>${mensajeSeguro}</td>
-                    `;
-                    tbodyErrores.appendChild(fila);
-                });
-
-                modal.style.display = "block";
-            });
-
-            spanClose.onclick = () => { modal.style.display = "none"; }
-
-            window.onclick = (event) => {
-                if (event.target == modal) { modal.style.display = "none"; }
-            }
-
-            let arbolDerivacionActual = null; 
-
-            document.getElementById('btnAnalizarCadena').addEventListener('click', async () => {
-                const contenidoCadena = editorCadena.getValue();
-                
-                if(contenidoCadena.trim() === "") {
-                    alert("El editor de cadena está vacío.");
-                    return;
-                }
-
-                try {
-                    // Llamamos a la nueva ruta que creamos en server.js
-                    const respuesta = await fetch('/api/analizar-cadena', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify({ cadena: contenidoCadena })
-                    });
-
-                    const data = await respuesta.json();
-
-                    if (respuesta.ok && data.exito) {
-                        alert("✅ " + data.mensaje);
-                        arbolDerivacionActual = data.arbol;
-                        console.log("Árbol de derivación generado con éxito:", arbolDerivacionActual);
-                        
-                        // Aquí podrías habilitar la lógica para dibujar el árbol
-                        document.getElementById('btnArbol').disabled = false;
-                        
-                    } else {
-                        // Si falla por colisión LL(1), carácter inválido, o error sintáctico
-                        alert("❌ Error en la cadena o la gramática. Revisa la consola para más detalles.");
-                        
-                        if (data.error) {
-                            console.error("Detalles del error:", data.error);
-                            // Opcional: Podrías adaptar el modal de errores para mostrar esto también
-                        }
-                    }
-
-                } catch (error) {
-                    console.error("Error de red:", error);
-                    alert("Hubo un error al comunicarse con el servidor.");
-                }
-            });
-
-        </script>
+    <script src="main.js"></script>
     </body>
 </html>

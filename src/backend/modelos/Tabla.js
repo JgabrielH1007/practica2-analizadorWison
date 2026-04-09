@@ -1,4 +1,4 @@
-class TablaLL {
+class Tabla {
 
     constructor(astSintactico) {
         this.ast = astSintactico;
@@ -156,7 +156,7 @@ class TablaLL {
                     if (terminal !== 'EPSILON') {
                         if (fila.has(terminal)) {
                             throw {
-                                tipo: "Gramática No LL(1)",
+                                tipo: "Gramática No Reconocida por LL",
                                 mensaje: `Colisión en la tabla [${nt}, ${terminal}]. La gramática tiene recursividad por la izquierda o requiere factorización.`
                             };
                         }
@@ -169,8 +169,8 @@ class TablaLL {
                     for (let terminal of siguientesDelNT) {
                         if (fila.has(terminal)) {
                             throw {
-                                tipo: "Gramática No LL(1)",
-                                mensaje: `Colisión por Epsilon en la tabla [${nt}, ${terminal}]. La gramática no es LL(1).`
+                                tipo: "Gramática No LL",
+                                mensaje: `Colisión por Epsilon en la tabla [${nt}, ${terminal}]. La gramática no es LL.`
                             };
                         }
                         fila.set(terminal, produccion);
@@ -186,4 +186,4 @@ class TablaLL {
     }
 }
 
-module.exports = TablaLL;
+module.exports = Tabla;

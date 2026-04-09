@@ -3,10 +3,10 @@
 
 %%
 
-/* Reglas para omitir (ahora más estrictas) */
-\s+                     /* omitir espacios y saltos de línea */
-\/\*\*[\s\S]*?\*\/      /* omitir comentarios multilínea */
-\#[^\n]* /* omitir comentarios de una línea */
+
+\s+                     /* omitir*/
+\/\*\*[\s\S]*?\*\/      /* omitir */
+\#[^\n]* /* omitir */
 
 /* Palabras Reservadas y Símbolos */
 "Wison"                 return 'R_WISON';

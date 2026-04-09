@@ -1,0 +1,254 @@
+/*Estilos utilizados para los elementos de la interfaz*/
+:root {
+    --bg-main: #121212;
+    --bg-panel: #1e1e1e;
+    --text-main: #e0e0e0;
+    --text-muted: #a0a0a0;
+    --accent: #3b82f6;
+    --accent-hover: #2563eb;
+    --border-color: #333333;
+    --disabled-bg: #2a2a2a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    height: 100vh;
+    display: flex;
+    padding: 20px;
+    gap: 20px;
+}
+
+/* Layout Principal */
+.left-col {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.right-col {
+    flex: 1;
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.editor-section {
+    background-color: var(--bg-panel);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    flex: 1;
+}
+
+.editor-header {
+    font-size: 14px;
+    color: var(--text-muted);
+}
+
+.editor-container {
+    flex-grow: 1;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.CodeMirror {
+    height: 100%;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 14px;
+}
+
+.button-group {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.button-group .right-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+button {
+    background-color: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    padding: 8px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-weight: 600;
+    font-size: 12px;
+    text-transform: uppercase;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--border-color);
+}
+
+button.primary {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+button.primary:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.history-title {
+    font-size: 14px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 1px;
+}
+
+.history-list {
+    list-style: none;
+    padding: 0;
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.history-item {
+    padding: 10px;
+    border-bottom: 1px solid #333;
+    cursor: pointer; 
+    transition: background 0.3s;
+    color: #e0e0e0;
+}
+
+.history-item:hover {
+    background-color: #2c2c2c; 
+    color: #4da6ff;
+}
+
+.editor-disabled .CodeMirror {
+    background-color: var(--disabled-bg);
+    opacity: 0.7;
+}
+
+.modal {
+    display: none; 
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background-color: var(--bg-panel);
+    margin: 5% auto;
+    padding: 20px;
+    border: 1px solid #ff5555;
+    width: 80%;
+    max-width: 900px;
+    border-radius: 8px;
+    color: var(--text-main);
+}
+
+.close-btn {
+    color: var(--text-muted);
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.close-btn:hover { color: white; }
+
+.table-container {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    text-align: left;
+    padding: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+th {
+    background-color: #2a2a2a;
+    color: #ff5555;
+    position: sticky;
+    top: 0;
+}
+
+
+.error-lexico { color: #ffb86c; } 
+.error-sintactico { color: #ff5555; } 
+
+#modalArbol .modal-content {
+    width: 95%;
+    height: 90vh;
+    max-width: none;
+    display: flex;
+    flex-direction: column;
+}
+
+#svgContainer {
+    flex-grow: 1;
+    background-color: #1a1a24;
+    border-radius: 8px;
+    overflow: auto; 
+    border: 1px solid var(--border-color);
+    cursor: grab;
+}
+
+.node circle {
+    fill: var(--bg-panel);
+    stroke: var(--accent);
+    stroke-width: 3px;
+}
+
+.node text {
+    font: 12px sans-serif;
+    fill: var(--text-main);
+}
+
+.node--terminal circle {
+    stroke: #50fa7b; 
+    fill: #282a36;
+}
+
+.node--terminal text {
+    fill: #50fa7b;
+    font-weight: bold;
+}
+
+.link {
+    fill: none;
+    stroke: #6272a4;
+    stroke-width: 2px;
+}
